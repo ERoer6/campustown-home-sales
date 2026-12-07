@@ -68,3 +68,9 @@ The course template's dataset description was read before the site and analysis 
 - **Agent produced:** Reduced the title's responsive size and hero spacing, prevented the text grid item from forcing overflow, and stacked the art below the copy at narrower widths. Mirrored the CSS in the local motion preview.
 - **Checked or changed:** Verified the complete title, description, and main button were visible in a 1462 × 761 desktop browser viewport, with no horizontal overflow. The dataset and calculations did not change.
 
+## 2026-12-06: Prepare the public Part 1 submission
+
+- **Asked:** Finish the remaining publication and submission steps for Part 1.
+- **Agent produced:** Created a public repository from the course template, preserved the five original datasets, committed the finished site, and added the planned public URL to the repository About section and README.
+- **Checked or changed:** Confirmed the original CSV matches the template and checked the JavaScript and generated summary. The initial GitHub Actions deployment failed after artifact upload; publishing is being retried with GitHub Pages branch deployment. The site URL must be checked publicly before the Canvas submission.
+
