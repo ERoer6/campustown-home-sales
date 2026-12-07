@@ -1,0 +1,104 @@
+/* City comparison and profile motion. */
+body{--motion-ease:cubic-bezier(.2,.75,.2,1)}
+.explore-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+.chart-card,.detail-card{box-sizing:border-box;height:720px;min-height:0}
+.chart-card{display:flex;flex-direction:column}
+.chart-list{flex:1;min-height:0;max-height:none}
+.detail-card{position:relative;top:auto;overflow-y:auto;isolation:isolate;transition:background .38s ease}
+.detail-card[data-metric="sales"]{background:#204c43;border-color:#204c43}
+.detail-card[data-metric="sales"] .detail-main strong{color:#a8e1ba}
+.detail-card[data-metric="sales"] .range-track span{background:#a8e1ba}
+.detail-card[data-metric="sales"] .range-track i{display:none}
+.detail-main strong{font-variant-numeric:tabular-nums}
+.metric-burst{position:absolute;z-index:5;inset:0;pointer-events:none;overflow:hidden;visibility:hidden}
+.metric-burst:before{content:"";position:absolute;left:50%;top:42%;width:45px;height:45px;border:3px solid #f3c571;border-radius:50%;transform:translate(-50%,-50%) scale(.25);opacity:0}
+.metric-burst span{position:absolute;left:50%;top:42%;width:var(--size);height:var(--size);background:var(--color);clip-path:polygon(50% 0,100% 40%,70% 100%,0 70%);opacity:0;transform:translate(-50%,-50%) rotate(0)}
+.detail-card.is-transitioning .metric-burst{visibility:visible}
+.detail-card.is-transitioning .metric-burst:before{animation:shockwave .92s ease-out both}
+.detail-card.is-transitioning .metric-burst span{animation:explode-regroup .92s cubic-bezier(.2,.72,.2,1) both}
+.detail-card.is-transitioning .detail-main{animation:value-burst .92s ease both}
+.detail-card.is-transitioning .detail-range{animation:range-burst .92s ease both}
+.detail-card.is-transitioning .detail-top,.detail-card.is-transitioning h3,.detail-card.is-transitioning .detail-campus,.detail-card.is-transitioning .detail-facts>div,.detail-card.is-transitioning .detail-caveat,.detail-card.is-transitioning .detail-nav{animation:orbit-swap .92s var(--motion-ease) both}
+.detail-card.is-transitioning .detail-facts>div:nth-child(2){animation-delay:.025s}
+.detail-card.is-transitioning .detail-facts>div:nth-child(3){animation-delay:.05s}
+.detail-card.is-transitioning .detail-caveat{animation-delay:.065s}
+.detail-card.is-transitioning .detail-nav{animation-delay:.08s}
+.city-preview-layer{position:absolute;z-index:3;top:0;left:0;width:100%;box-sizing:border-box;padding:31px;pointer-events:none;clip-path:inset(0 0 100% 0)}
+.city-preview-layer>*{filter:grayscale(.85) blur(.8px);opacity:.78}
+.city-reveal-edge{position:absolute;z-index:4;top:0;left:0;width:100%;height:2px;pointer-events:none;background:linear-gradient(90deg,transparent,#a8e1baaa 20%,#f3c571 50%,#a8e1baaa 80%,transparent);box-shadow:0 0 12px #f3c57155}
+.detail-card.is-city-changing>:not(.metric-burst):not(.city-preview-layer):not(.city-reveal-edge){visibility:hidden}
+.detail-card.is-city-changing[data-city-direction="down"] .city-preview-layer{animation:city-reveal-down .72s cubic-bezier(.55,.08,.45,.92) both}
+.detail-card.is-city-changing[data-city-direction="up"] .city-preview-layer{animation:city-reveal-up .72s cubic-bezier(.55,.08,.45,.92) both}
+.detail-card.is-city-changing[data-city-direction="down"] .city-reveal-edge{animation:city-edge-down .72s cubic-bezier(.55,.08,.45,.92) both}
+.detail-card.is-city-changing[data-city-direction="up"] .city-reveal-edge{animation:city-edge-up .72s cubic-bezier(.55,.08,.45,.92) both}
+.detail-card.is-city-settling .city-preview-layer{clip-path:inset(0 0 0 0);animation:city-resolve .18s ease-out both}
+.detail-card.is-city-settling .city-reveal-edge{opacity:0}
+@keyframes explode-regroup{0%{opacity:0;transform:translate(-50%,-50%) scale(.2) rotate(0)}12%{opacity:1}43%{opacity:1;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.35) rotate(var(--rot))}65%{opacity:1;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.85) rotate(var(--rot))}100%{opacity:0;transform:translate(-50%,-50%) scale(.1) rotate(0)}}
+@keyframes shockwave{0%{opacity:.8;transform:translate(-50%,-50%) scale(.25)}55%{opacity:.45;transform:translate(-50%,-50%) scale(8)}100%{opacity:0;transform:translate(-50%,-50%) scale(10)}}
+@keyframes value-burst{0%,100%{opacity:1;transform:scale(1);filter:blur(0)}38%{opacity:.15;transform:scale(1.13);filter:blur(5px)}52%{opacity:.2;transform:scale(.8);filter:blur(3px)}72%{opacity:1;transform:scale(1.04);filter:blur(0)}}
+@keyframes range-burst{0%,100%{opacity:1;transform:translateY(0)}42%{opacity:.08;transform:translateY(14px)}70%{opacity:1;transform:translateY(-3px)}}
+@keyframes orbit-swap{0%,100%{opacity:1;transform:translate(0,0) scale(1);filter:blur(0)}31%{opacity:0;transform:translate(-16px,-7px) scale(.95);filter:blur(3px)}54%{opacity:0;transform:translate(16px,7px) scale(1.03);filter:blur(3px)}78%{opacity:1;transform:translate(0,0) scale(1);filter:blur(0)}}
+@keyframes city-reveal-down{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes city-reveal-up{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes city-resolve{from{opacity:1}to{opacity:0}}
+@keyframes city-edge-down{from{opacity:0;transform:translateY(0)}8%,90%{opacity:.85}to{opacity:0;transform:translateY(var(--city-sweep-height))}}
+@keyframes city-edge-up{from{opacity:0;transform:translateY(var(--city-sweep-height))}8%,90%{opacity:.85}to{opacity:0;transform:translateY(0)}}
+@media(max-width:950px) and (min-width:761px){.explore-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.explore-grid{grid-template-columns:1fr}.chart-card{height:540px}.detail-card{height:auto;max-height:none;overflow:visible}.metric-burst span{top:38%}.metric-burst:before{top:38%}}
+@media(prefers-reduced-motion:reduce){.detail-card{transition:none!important}.bar-row,.spotlight-city{transition:none!important}}
+
+/* Each page chapter has its own entrance. JS only adds this class after observers are ready. */
+.page-motion-ready [data-scroll-reveal]{transition-property:opacity,transform,filter,clip-path;transition-duration:.72s;transition-timing-function:var(--motion-ease);transition-delay:var(--reveal-delay,0ms)}
+.page-motion-ready [data-scroll-reveal]:not(.is-in-view){opacity:0}
+.page-motion-ready [data-scroll-reveal].is-in-view{opacity:1;transform:none;filter:none;clip-path:inset(0 0 0 0)}
+.page-motion-ready .heading-stamp[data-scroll-reveal].is-in-view{transform:rotate(-18deg)}
+.page-motion-ready .primary-button[data-scroll-reveal].is-in-view:hover{transform:translateY(-2px)}
+.page-motion-ready .spotlight-city[data-scroll-reveal].is-in-view{transition:background .18s,border-color .18s,opacity .72s var(--motion-ease),transform .72s var(--motion-ease),clip-path .72s var(--motion-ease)}
+.page-motion-ready .detail-card[data-scroll-reveal].is-in-view{transition:background .38s ease,opacity .72s var(--motion-ease),transform .72s var(--motion-ease),filter .72s var(--motion-ease),clip-path .82s var(--motion-ease)}
+/* Opening: copy lifts through a narrow vertical mask while the artwork assembles. */
+.page-motion-ready [data-scroll-reveal="hero-copy"]:not(.is-in-view){transform:translateY(32px)}
+.page-motion-ready [data-scroll-reveal="hero-copy"].is-in-view{animation:hero-copy-wipe .72s var(--motion-ease) both;animation-delay:var(--reveal-delay,0ms)}
+.page-motion-ready [data-scroll-reveal="hero-art"]:not(.is-in-view){transform:scale(1.04);filter:blur(10px)}
+/* Dataset summary: four figures turn upward into place. */
+.page-motion-ready [data-scroll-reveal="stat"]{transition-duration:.8s;transform-origin:50% 100%}
+.page-motion-ready [data-scroll-reveal="stat"]:not(.is-in-view){transform:perspective(500px) rotateX(-35deg) translateY(26px)}
+/* City index: editorial copy and city list approach the lens from opposite sides. */
+.page-motion-ready [data-scroll-reveal="spotlight-copy"]:not(.is-in-view){transform:translateX(-34px)}
+.page-motion-ready [data-scroll-reveal="spotlight-lens"]{transition-duration:.9s}
+.page-motion-ready [data-scroll-reveal="spotlight-lens"]:not(.is-in-view){transform:scale(.92) rotate(-2deg);filter:blur(7px)}
+.page-motion-ready [data-scroll-reveal="spotlight-index"]:not(.is-in-view){transform:translateX(30px)}
+.page-motion-ready [data-scroll-reveal="spotlight-index"].is-in-view{animation:reveal-from-left .72s var(--motion-ease) both;animation-delay:var(--reveal-delay,0ms)}
+/* Atlas: heading rises, then the chart opens from the left and profile from the right. */
+.page-motion-ready [data-scroll-reveal="explore-heading"]:not(.is-in-view){transform:translateY(28px);filter:blur(4px)}
+.page-motion-ready [data-scroll-reveal="explore-chart"],.page-motion-ready [data-scroll-reveal="explore-profile"]{transition-duration:.9s}
+.page-motion-ready [data-scroll-reveal="explore-chart"]:not(.is-in-view){transform:translateX(-22px)}
+.page-motion-ready [data-scroll-reveal="explore-chart"].is-in-view{animation:reveal-from-left .9s var(--motion-ease) both}
+.page-motion-ready [data-scroll-reveal="explore-profile"]:not(.is-in-view){transform:translateX(22px)}
+.page-motion-ready [data-scroll-reveal="explore-profile"].is-in-view{animation:reveal-from-right .9s var(--motion-ease) both}
+.page-motion-ready [data-scroll-reveal="row"]:not(.is-in-view){transform:translateX(16px);filter:blur(2px)}
+/* Comparison: the chapter numeral turns, copy meets from both sides, figures grow in. */
+.page-motion-ready [data-scroll-reveal="insight-number"]:not(.is-in-view){transform:rotate(-25deg) scale(.65)}
+.page-motion-ready [data-scroll-reveal="insight-heading"]:not(.is-in-view){transform:translateX(-30px)}
+.page-motion-ready [data-scroll-reveal="insight-copy"]:not(.is-in-view){transform:translateX(30px)}
+.page-motion-ready [data-scroll-reveal="insight-figure"]{transform-origin:left center}
+.page-motion-ready [data-scroll-reveal="insight-figure"]:not(.is-in-view){transform:scaleX(.6);filter:blur(3px)}
+/* Method: each rule is revealed like a line being drawn across the page. */
+.page-motion-ready [data-scroll-reveal="method-heading"]:not(.is-in-view){transform:translateY(20px)}
+.page-motion-ready [data-scroll-reveal="method-step"]{transition-duration:.85s}
+.page-motion-ready [data-scroll-reveal="method-step"]:not(.is-in-view){transform:translateX(12px)}
+.page-motion-ready [data-scroll-reveal="method-step"].is-in-view{animation:method-step-arrive .85s var(--motion-ease) both;animation-delay:var(--reveal-delay,0ms)}
+@media(min-width:701px){.page-motion-ready .method-list>div{border-top-color:transparent}.page-motion-ready .method-list>div::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:var(--line);transform:scaleX(0);transform-origin:left;transition:transform .85s var(--motion-ease);transition-delay:var(--reveal-delay,0ms)}.page-motion-ready .method-list>div.is-in-view::before{transform:scaleX(1)}}
+/* Closing: the footer settles in quietly. */
+.page-motion-ready [data-scroll-reveal="footer"]:not(.is-in-view){transform:translateY(16px);filter:blur(2px)}
+@keyframes hero-copy-wipe{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes reveal-from-left{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes reveal-from-right{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}
+@keyframes method-step-arrive{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:translateX(0)}}
+.page-motion-ready .hero-art[data-scroll-reveal].is-in-view .sun{animation:hero-sun-arrive 1.1s var(--motion-ease) both}
+.page-motion-ready .hero-art[data-scroll-reveal].is-in-view .hill-back{animation:hero-hill-arrive .95s var(--motion-ease) both}
+.page-motion-ready .hero-art[data-scroll-reveal].is-in-view .house-one,.page-motion-ready .hero-art[data-scroll-reveal].is-in-view .house-two{animation:hero-house-arrive .8s var(--motion-ease) both}
+.page-motion-ready .hero-art[data-scroll-reveal].is-in-view .house-two{animation-delay:.14s}
+@keyframes hero-sun-arrive{from{opacity:0;transform:translateY(35px) scale(.7)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes hero-hill-arrive{from{opacity:0;transform:translateY(48px) rotate(-10deg)}to{opacity:1;transform:translateY(0) rotate(-10deg)}}
+@keyframes hero-house-arrive{from{opacity:0;translate:0 45px}to{opacity:1;translate:0 0}}
+@media(prefers-reduced-motion:reduce){.page-motion-ready [data-scroll-reveal]{opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important;transition:none!important;animation:none!important}.page-motion-ready .hero-art [class]{animation:none!important}.page-motion-ready .method-list>div::before{transform:scaleX(1)!important;transition:none!important}}

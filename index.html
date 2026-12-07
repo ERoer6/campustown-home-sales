@@ -1,31 +1,207 @@
-<!DOCTYPE html>
-<!-- A placeholder from the Home Sales template. Replace this file with your site's first page. -->
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Under construction</title>
-  <!-- An empty icon, so the browser doesn't log an error looking for favicon.ico -->
-  <link rel="icon" href="data:,">
-  <style>
-    :root { color-scheme: light dark; }
-    body {
-      max-width: 40rem;
-      margin: 0 auto;
-      padding: 3rem 1rem;
-      font-family: system-ui, sans-serif;
-      line-height: 1.5;
-    }
-    footer { margin-top: 3rem; font-size: 0.875rem; opacity: 0.75; }
-  </style>
-</head>
-<body>
-  <main>
-    <h1>This site is under construction</h1>
-    <p>It will show findings from the College-town home sales dataset.</p>
-  </main>
-  <footer>
-    <p>Data: College-town home sales dataset, version 1.0 (2026). University of Illinois-Deloitte Foundation Center for Business Emerging Technologies. Data collected March 2026.</p>
-  </footer>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Explore home sale prices across 18 American college towns using the ACCY 593 course dataset." />
+    <title>Campus Homes | College-town home sales</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="motion.css" />
+    <script src="data/city_summary.js" defer></script>
+    <script src="app.js" defer></script>
+    <script src="motion.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="brand" href="#top" aria-label="Campus Homes, back to top">
+          <span class="brand-mark" aria-hidden="true">⌂</span>
+          <span>CAMPUS<span class="brand-light">HOMES</span></span>
+        </a>
+        <nav aria-label="Main navigation">
+          <a href="#explore">Explore cities</a>
+          <a href="#methodology">How we counted</a>
+          <a class="nav-cta" href="https://github.com/uidfc-business-emerging-technologies/campustown-home-sales-starter" target="_blank" rel="noopener noreferrer">Course dataset <span aria-hidden="true">↗</span></a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <div class="shell hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-line"></span> A data story across 11 campuses</p>
+            <h1 id="hero-title">What does a home cost in a <em>college town?</em></h1>
+            <p class="hero-lead">Explore the middle sale price in 18 cities and towns, from Urbana to Davis. Each number comes from completed sales in the course dataset.</p>
+            <a class="primary-button" href="#explore">Explore the towns <span aria-hidden="true">↗</span></a>
+            <p class="hero-note">College-town home sales · Dataset v1.0 · Collected March 2026</p>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="sun"></div>
+            <div class="hill hill-back"></div>
+            <div class="hill hill-front"></div>
+            <div class="house house-one"><span class="roof"></span><span class="front"></span><span class="door"></span><span class="window"></span></div>
+            <div class="house house-two"><span class="roof"></span><span class="front"></span><span class="door"></span><span class="window"></span></div>
+            <div class="campus-tower"><span></span></div>
+            <div class="art-caption">18 towns · 11 states</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="stats-strip" aria-label="Dataset at a glance">
+        <div class="shell stats-grid">
+          <div><strong id="stat-sales">35,442</strong><span>completed sales</span></div>
+          <div><strong id="stat-cities">18</strong><span>cities & towns</span></div>
+          <div><strong id="stat-median">$410,000</strong><span>overall median*</span></div>
+          <div><strong id="stat-campus">11</strong><span>university areas</span></div>
+        </div>
+      </section>
+
+      <section class="city-spotlight" aria-labelledby="spotlight-title">
+        <div class="shell spotlight-layout">
+          <div class="spotlight-intro">
+            <p class="eyebrow dark">Pick a starting point</p>
+            <h2 id="spotlight-title">Every town has<br /><em>its own story.</em></h2>
+            <p>Compare the typical sale price and the middle half of sales before opening a city profile.</p>
+          </div>
+          <div class="spotlight-index">
+            <div class="spotlight-preview" id="spotlight-preview" aria-live="polite" aria-label="City price preview">
+              <div class="preview-content">
+                <span class="preview-kicker">PRICE LENS · CITY 04 / 18</span>
+                <strong id="preview-city">Champaign</strong>
+                <span id="preview-university">University of Illinois Urbana-Champaign</span>
+              </div>
+              <div class="preview-chart">
+                <p>Median sale price</p>
+                <strong id="preview-price">$240,000</strong>
+                <div class="preview-scale" role="img" aria-label="City price range compared with the overall median">
+                  <span class="preview-overall-marker" id="preview-overall-marker"></span>
+                  <span class="preview-range" id="preview-range"></span>
+                  <span class="preview-median-marker" id="preview-median-marker"></span>
+                </div>
+                <div class="preview-scale-labels"><span>$0</span><span id="preview-scale-max">$1.2m</span></div>
+                <p class="preview-range-label" id="preview-range-label">Middle 50%: $162,000–$350,000</p>
+              </div>
+              <div class="preview-facts"><span><strong id="preview-sales">2,286</strong> completed sales</span><span><strong id="preview-distance">3 mi</strong> median distance to campus</span></div>
+              <p class="preview-benchmark" id="preview-benchmark">↕ Overall median: $410,000</p>
+            </div>
+            <div class="spotlight-list">
+              <p class="spotlight-hint">Hover or focus to compare · Click to open profile</p>
+              <div class="spotlight-cities" id="spotlight-cities" aria-label="Featured cities"></div>
+              <a class="spotlight-all" href="#explore">See all 18 places <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="explore-section" id="explore" aria-labelledby="explore-title">
+        <div class="shell">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow dark">01 / Explore</p>
+              <h2 id="explore-title">Compare the towns</h2>
+              <p class="section-subtitle">Choose a measure, then select a town to see its details.</p>
+            </div>
+            <div class="heading-stamp" aria-hidden="true">DATA<br />ATLAS</div>
+          </div>
+
+          <div class="explore-grid">
+            <div class="chart-card">
+              <div class="card-topline">
+                <div>
+                  <p class="card-kicker">ALL 18 PLACES</p>
+                  <h3 id="chart-title">Median sale price</h3>
+                </div>
+                <span class="unit-label" id="chart-unit">USD · sales ≥ $10,000</span>
+              </div>
+              <div class="control-row">
+                <div class="segmented" role="group" aria-label="Chart measure">
+                  <button type="button" class="is-active" data-metric="price" aria-pressed="true">Median price</button>
+                  <button type="button" data-metric="sales" aria-pressed="false">Completed sales</button>
+                </div>
+                <label class="search-wrap"><span class="sr-only">Search for a city</span><span aria-hidden="true">⌕</span><input id="city-search" type="search" placeholder="Find a town" autocomplete="off" /></label>
+              </div>
+              <p class="chart-summary" id="chart-summary">18 towns · scroll to browse the full list</p>
+              <div class="chart-list" id="chart-list" role="region" aria-label="City comparison list" tabindex="0"><p class="loading">Loading course data…</p></div>
+              <p class="chart-footnote">* Price figures exclude 40 sales below $10,000. Sale counts include every completed sale.</p>
+            </div>
+
+            <aside class="detail-card" aria-labelledby="detail-heading" data-metric="price">
+              <div class="metric-burst" aria-hidden="true"></div>
+              <div class="detail-top">
+                <p class="card-kicker" id="detail-kicker">CITY PROFILE · PRICE VIEW</p>
+                <span class="detail-icon" aria-hidden="true">⌂</span>
+              </div>
+              <h3 id="detail-heading">Champaign, IL</h3>
+              <p class="detail-campus" id="detail-campus">University of Illinois Urbana-Champaign</p>
+              <div class="detail-main">
+                <span id="detail-primary-label">Median sale price</span>
+                <strong id="detail-price">—</strong>
+                <small id="detail-primary-help">Half of qualifying sales are above this price; half are below.</small>
+              </div>
+              <div class="detail-range" id="detail-range" aria-label="Price middle 50 percent">
+                <div class="range-label"><span id="detail-range-title">Middle 50% of prices</span><span id="detail-range-label">—</span></div>
+                <div class="range-track"><span id="range-fill"></span><i id="range-median"></i></div>
+                <div class="range-ends"><span id="range-start">$0</span><span id="range-end">$1m+</span></div>
+              </div>
+              <dl class="detail-facts">
+                <div><dt id="detail-fact-label">Completed sales</dt><dd id="detail-sales">—</dd></div>
+                <div><dt>Median miles to campus</dt><dd id="detail-distance">—</dd></div>
+                <div><dt>Median days to contract</dt><dd id="detail-days">—</dd></div>
+              </dl>
+              <p class="detail-caveat" id="detail-caveat">Days to contract uses only sales with both listing and contract dates.</p>
+              <div class="detail-nav" aria-label="Browse city profiles">
+                <button type="button" id="previous-city" aria-label="Previous city">← <span>Previous</span></button>
+                <span id="detail-position">1 / 18</span>
+                <button type="button" id="next-city" aria-label="Next city"><span>Next</span> →</button>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="insight-section" aria-labelledby="insight-title">
+        <div class="shell insight-grid">
+          <div class="insight-number">02<span>/</span></div>
+          <div>
+            <p class="eyebrow dark">A local comparison</p>
+            <h2 id="insight-title">Two neighbors.<br /><em>Two price points.</em></h2>
+          </div>
+          <div class="insight-copy">
+            <p>Champaign and Urbana share the same university area, yet their typical sale prices differ. Select either town above to see the sample size and the middle half of sale prices.</p>
+            <div class="comparison">
+              <div><span>CHAMPAIGN</span><strong id="compare-champaign">—</strong></div>
+              <div><span>URBANA</span><strong id="compare-urbana">—</strong></div>
+            </div>
+            <p class="comparison-note">These are descriptive medians of recorded sales, not estimates of what a particular home is worth.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="method-section" id="methodology" aria-labelledby="method-title">
+        <div class="shell method-grid">
+          <div>
+            <p class="eyebrow dark">03 / Methodology</p>
+            <h2 id="method-title">How we counted</h2>
+            <p class="method-intro">The source is a snapshot of completed home sales, not a complete census of every home near a university.</p>
+          </div>
+          <div class="method-list">
+            <div><span class="method-index">01</span><div><h3>One sale, one row</h3><p>We use <code>listing_id</code> as the key. Street addresses repeat for separate units and later sales, so we never deduplicate by address.</p></div></div>
+            <div><span class="method-index">02</span><div><h3>Filter implausible prices</h3><p>Median prices and quartiles use sales of at least $10,000. This excludes 40 low-price records. Sale counts still show all completed sales.</p></div></div>
+            <div><span class="method-index">03</span><div><h3>Dates have gaps</h3><p>“Days to contract” means contract date minus listing date. Rows missing either date are omitted from that figure, never counted as zero. It describes listed homes only.</p></div></div>
+            <div><span class="method-index">04</span><div><h3>Read with care</h3><p>Home type is unreliable in the source, so we make no claims about house types. Tax assessment is not sale price. Campus distance is straight-line miles.</p></div></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell footer-grid">
+        <div><span class="footer-brand">CAMPUSHOMES</span><p>A student data project for ACCY 593.</p></div>
+        <p>Source: College-town home sales dataset, version 1.0 (2026). University of Illinois–Deloitte Foundation Center for Business Emerging Technologies. Data collected March 2026.</p>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </footer>
+  </body>
 </html>
