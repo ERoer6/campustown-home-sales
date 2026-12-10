@@ -7,3 +7,10 @@
 .dot-row small{color:var(--muted);white-space:nowrap}
 @media(max-width:700px){.bar-item{grid-template-columns:105px minmax(55px,1fr) auto auto}.bar-item small{display:inline}.dot-row:has(small){grid-template-columns:105px minmax(50px,1fr) auto auto}}
 @media(max-width:480px){.bar-item,.dot-row:has(small){font-size:.66rem;grid-template-columns:82px minmax(32px,1fr) auto auto}}
+/* Fourth design pass: active answers, paired size controls, and small screens. */
+.slider-control{display:grid;gap:8px}.slider-label{font-weight:700;font-size:.77rem;letter-spacing:.03em}.slider-control label{display:grid;gap:4px;font-weight:600;font-size:.72rem}.slider-control label>span{display:flex;align-items:center;gap:8px;font-weight:400}.slider-control input[type=range]{flex:1;min-width:30px;accent-color:var(--teal)}.slider-control input[type=number]{width:86px;min-width:75px}
+.bar-item:first-child .bar-fill{background:var(--gold)}.dot-row:first-child .dot-track i{background:var(--gold);box-shadow:0 0 0 4px #e8ae5740}
+.month-chart{min-width:0}.question-card{scroll-margin-top:90px}.chapter,.workbench-section,.methods-section{scroll-margin-top:65px}
+@media(max-width:700px){.month-chart text{font-size:10px}.question-card .q-chart{max-width:100%}.slider-control{grid-column:span 2}}
+@media(max-width:480px){.slider-control{grid-column:auto}.bar-item,.dot-row:has(small){grid-template-columns:80px minmax(28px,1fr) auto auto;gap:3px}.bar-item strong,.dot-row strong{font-size:.64rem}.bar-item small,.dot-row small{font-size:.6rem}.month-chart text{font-size:9px}}
+@media(max-width:700px){.bar-name,.dot-row>span:first-child,.diverge-row>span:first-child{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.2}}
