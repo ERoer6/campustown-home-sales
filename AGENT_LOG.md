@@ -74,3 +74,10 @@ The course template's dataset description was read before the site and analysis 
 - **Agent produced:** Created a public repository from the course template, preserved the five original datasets, committed the finished site, and added the planned public URL to the repository About section and README.
 - **Checked or changed:** Confirmed the original CSV matches the template and checked the JavaScript and generated summary. The initial GitHub Actions deployment failed after artifact upload; publishing is being retried with GitHub Pages branch deployment. The site URL must be checked publicly before the Canvas submission.
 
+# 2026-12-09: Part 2 data lab
+
+- **Asked:** Complete the Home Sales Website Project Part 2 directly, then inspect past work for portfolio candidates.
+- **Plan:** Preserve the published Part 1 narrative, generate a separate record-level dataset and fixed answers for Part 2, add a dedicated analysis page, then publish and verify it. Apply three progressive design commits: data calculations, questions/interactions, responsive polish.
+- **Data:** Read `docs/data_description_sheet.md`; left all original dataset files unchanged. `scripts/build_part2.py` found 35,442 records, 35,371 valid-price records, 40 below $10,000, and 31 above $5 million. Q1–Q6 are computed at build time; Q7–Q10 recompute in the browser.
+- **Checks:** Python script ran successfully; `node --check part2.js` passed. Local browser loaded all 10 questions, showed no console errors, and changed Q7 on an exact-bedrooms edit, Q8 for an invalid price interval, Q9 on city/year changes, and the theme toggle. Further live-site and Canvas verification are pending publication.
+
