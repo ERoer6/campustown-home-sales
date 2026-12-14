@@ -1,0 +1,24 @@
+.map-preview-wrap { position: relative; }
+.map-frame { fill: #d8e0ed; }
+.map-land { fill: #eee8dd; stroke: #979bb4; stroke-width: 2; stroke-linejoin: round; }
+.map-graticule { stroke: #7b829c; stroke-width: .7; opacity: .23; pointer-events: none; }
+.map-preview-wrap .map-point circle { fill: #5e69b9; stroke: #fffcf5; stroke-width: 2.5; opacity: .85; }
+.map-preview-wrap .map-point.is-empty circle { fill: #777e9c; opacity: .36; }
+.map-preview-wrap .map-point:hover circle,
+.map-preview-wrap .map-point:focus circle,
+.map-preview-wrap .map-point.is-selected circle { stroke: #f47438; stroke-width: 5; opacity: 1; }
+.map-empty:not([hidden]) {
+  position: absolute; inset: 13% 17%; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 10px; text-align: center;
+  padding: 24px; border: 1px solid #a2a4ba; background: #fffcf5ed;
+  box-shadow: 0 12px 38px #27244025; color: #24233f;
+}
+.map-empty strong { font-size: clamp(1.1rem, 2vw, 1.7rem); }
+.map-empty span { max-width: 300px; line-height: 1.45; }
+.map-empty button { margin-top: 5px; padding: 9px 16px; border: 0; background: #f47438; color: #24233f; font-weight: 700; }
+.map-empty button:focus-visible { outline: 3px solid #24233f; outline-offset: 3px; }
+[data-theme=dark] .map-empty:not([hidden]) { background: #25243eea; color: #fff; }
+@media (max-width: 640px) {
+  .map-empty:not([hidden]) { inset: 7% 8%; padding: 12px; gap: 5px; font-size: .75rem; }
+  .map-empty button { padding: 7px 11px; }
+}
